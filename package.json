@@ -1,0 +1,396 @@
+{
+  "name": "al-genius",
+  "displayName": "AL Genius - AI Assistant for Business Central",
+  "description": "AI-powered AL code assistant for Dynamics 365 Business Central developers. Generate AL objects, review code, fix errors, generate tests - all powered by free local LLM (Ollama).",
+  "version": "0.1.0",
+  "publisher": "tabrez-ajaz",
+  "publisherDisplayName": "Tabrez Ajaz",
+  "author": {
+    "name": "Tabrez Ajaz",
+    "url": "https://github.com/TabrezAjaz"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets",
+    "Machine Learning",
+    "Other"
+  ],
+  "keywords": [
+    "AL",
+    "Business Central",
+    "Dynamics 365",
+    "BC",
+    "AL Language",
+    "AI",
+    "LLM",
+    "Ollama",
+    "Code Generation",
+    "Code Review"
+  ],
+  "activationEvents": [
+    "onLanguage:al",
+    "workspaceContains:**/*.al"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "alGenius.openChat",
+        "title": "AL Genius: Open AI Chat",
+        "icon": "$(comment-discussion)"
+      },
+      {
+        "command": "alGenius.generateObject",
+        "title": "AL Genius: Generate AL Object"
+      },
+      {
+        "command": "alGenius.reviewCode",
+        "title": "AL Genius: Review AL Code"
+      },
+      {
+        "command": "alGenius.reviewProject",
+        "title": "AL Genius: Review Entire Project (AI)",
+        "icon": "$(checklist)"
+      },
+      {
+        "command": "alGenius.reviewChanges",
+        "title": "AL Genius: Review Recent Changes (AI)",
+        "icon": "$(git-pull-request)"
+      },
+      {
+        "command": "alGenius.diagnoseSymbols",
+        "title": "AL Genius: Diagnose Symbol Packages (.alpackages)",
+        "icon": "$(debug-console)"
+      },
+      {
+        "command": "alGenius.explainCode",
+        "title": "AL Genius: Explain This Code"
+      },
+      {
+        "command": "alGenius.fixError",
+        "title": "AL Genius: Fix AL Error"
+      },
+      {
+        "command": "alGenius.generateTest",
+        "title": "AL Genius: Generate Test Codeunit"
+      },
+      {
+        "command": "alGenius.generateDocComments",
+        "title": "AL Genius: Generate Documentation"
+      },
+      {
+        "command": "alGenius.translateToAL",
+        "title": "AL Genius: Convert Requirement to AL Code"
+      },
+      {
+        "command": "alGenius.checkOllamaStatus",
+        "title": "AL Genius: Check Ollama Connection"
+      },
+      {
+        "command": "alGenius.viewPendingEdits",
+        "title": "AL Genius: Review Pending Edits (Keep / Undo)",
+        "icon": "$(sync)"
+      },
+      {
+        "command": "alGenius.keepAllEdits",
+        "title": "AL Genius: Keep All Pending Edits",
+        "icon": "$(check-all)"
+      },
+      {
+        "command": "alGenius.undoAllEdits",
+        "title": "AL Genius: Undo All Pending Edits",
+        "icon": "$(discard)"
+      },
+      {
+        "command": "alGenius.newChat",
+        "title": "AL Genius: New Chat",
+        "icon": "$(add)"
+      },
+      {
+        "command": "alGenius.openChatHistory",
+        "title": "AL Genius: Open Chat History",
+        "icon": "$(history)"
+      },
+      {
+        "command": "alGenius.clearChatHistory",
+        "title": "AL Genius: Clear All Saved Chats"
+      },
+      {
+        "command": "alGenius.wizardTable",
+        "title": "AL Genius: New Table (Wizard)",
+        "icon": "$(table)"
+      },
+      {
+        "command": "alGenius.wizardTableQuickPick",
+        "title": "AL Genius: New Table (Step-by-step QuickPick)",
+        "icon": "$(list-tree)"
+      },
+      {
+        "command": "alGenius.wizardCodeunit",
+        "title": "AL Genius: New Codeunit (Wizard)",
+        "icon": "$(symbol-method)"
+      },
+      {
+        "command": "alGenius.wizardCodeunitQuickPick",
+        "title": "AL Genius: New Codeunit (Step-by-step QuickPick)",
+        "icon": "$(list-tree)"
+      },
+      {
+        "command": "alGenius.wizardPage",
+        "title": "AL Genius: New Page (Wizard)",
+        "icon": "$(browser)"
+      },
+      {
+        "command": "alGenius.wizardPageQuickPick",
+        "title": "AL Genius: New Page (Step-by-step QuickPick)",
+        "icon": "$(list-tree)"
+      },
+      {
+        "command": "alGenius.buildSolution",
+        "title": "AL Genius: Build Solution from Description",
+        "icon": "$(rocket)"
+      },
+      {
+        "command": "alGenius.subscribeToEvent",
+        "title": "AL Genius: Subscribe to Event (AI)",
+        "icon": "$(plug)"
+      },
+      {
+        "command": "alGenius.subscribeToEventQuickPick",
+        "title": "AL Genius: Subscribe to Event (Step-by-step QuickPick)",
+        "icon": "$(list-tree)"
+      },
+      {
+        "command": "alGenius.refreshEventIndex",
+        "title": "AL Genius: Refresh Event Index"
+      },
+      {
+        "command": "alGenius.detectDeadSubscribers",
+        "title": "AL Genius: Detect Dead Subscribers (AI Fix)",
+        "icon": "$(warning)"
+      },
+      {
+        "command": "alGenius.cleanupActiveFile",
+        "title": "AL Genius: Clean Up This File (AI)",
+        "icon": "$(sparkle)"
+      },
+      {
+        "command": "alGenius.autoFixWorkspace",
+        "title": "AL Genius: Auto-Fix AL Errors with AI",
+        "icon": "$(bug)"
+      },
+      {
+        "command": "alGenius.fixSingleDiagnostic",
+        "title": "AL Genius: AI Fix This Error",
+        "icon": "$(sparkle)"
+      },
+      {
+        "command": "alGenius.fixAllInActiveFile",
+        "title": "AL Genius: AI Fix All Errors in This File",
+        "icon": "$(sparkle)"
+      },
+      {
+        "command": "alGenius.openChatInEditor",
+        "title": "AL Genius: Open Chat in Editor (Right Side)",
+        "icon": "$(link-external)"
+      },
+      {
+        "command": "alGenius.selectModel",
+        "title": "AL Genius: Select AI Model",
+        "icon": "$(symbol-misc)"
+      },
+      {
+        "command": "alGenius.configureCloudModels",
+        "title": "AL Genius: Configure Cloud API Keys",
+        "icon": "$(key)"
+      },
+      {
+        "command": "alGenius.addCustomEndpoint",
+        "title": "AL Genius: Add Custom AI Endpoint",
+        "icon": "$(add)"
+      },
+      {
+        "command": "alGenius.removeCustomEndpoint",
+        "title": "AL Genius: Remove Custom AI Endpoint",
+        "icon": "$(trash)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "al-genius",
+          "title": "AL Genius",
+          "icon": "$(hubot)"
+        }
+      ]
+    },
+    "views": {
+      "al-genius": [
+        {
+          "type": "webview",
+          "id": "alGenius.chatView",
+          "name": "AI Chat",
+          "icon": "$(comment-discussion)",
+          "contextualTitle": "AL Genius"
+        }
+      ]
+    },
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "alGenius.fixSingleDiagnostic",
+          "when": "false"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "alGenius.openChatInEditor",
+          "when": "view == alGenius.chatView",
+          "group": "navigation@1"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "alGenius.explainCode",
+          "when": "editorLangId == al && editorHasSelection",
+          "group": "alGenius@1"
+        },
+        {
+          "command": "alGenius.reviewCode",
+          "when": "editorLangId == al",
+          "group": "alGenius@2"
+        },
+        {
+          "command": "alGenius.fixError",
+          "when": "editorLangId == al && editorHasSelection",
+          "group": "alGenius@3"
+        },
+        {
+          "command": "alGenius.generateTest",
+          "when": "editorLangId == al",
+          "group": "alGenius@4"
+        },
+        {
+          "command": "alGenius.generateDocComments",
+          "when": "editorLangId == al",
+          "group": "alGenius@5"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "AL Genius",
+      "properties": {
+        "alGenius.ollamaEndpoint": {
+          "type": "string",
+          "default": "http://localhost:11434",
+          "description": "Ollama API endpoint URL"
+        },
+        "alGenius.model": {
+          "type": "string",
+          "default": "deepseek-coder-v2:latest",
+          "description": "Ollama model to use for code generation",
+          "enum": [
+            "deepseek-coder-v2:latest",
+            "deepseek-coder:6.7b",
+            "codellama:13b",
+            "codellama:7b",
+            "llama3:8b",
+            "phi3:latest",
+            "mistral:latest",
+            "qwen2.5-coder:7b"
+          ],
+          "enumDescriptions": [
+            "DeepSeek Coder V2 - Best for code generation (recommended)",
+            "DeepSeek Coder 6.7B - Lighter, faster variant",
+            "CodeLlama 13B - Good balance of speed and quality",
+            "CodeLlama 7B - Fastest, lighter model",
+            "Llama 3 8B - General purpose, good for explanations",
+            "Phi-3 - Microsoft's efficient small model",
+            "Mistral - Fast and capable",
+            "Qwen 2.5 Coder 7B - Excellent code model"
+          ]
+        },
+        "alGenius.maxTokens": {
+          "type": "number",
+          "default": 1024,
+          "description": "Maximum tokens in LLM response"
+        },
+        "alGenius.contextFileMaxChars": {
+          "type": "number",
+          "default": 6000,
+          "description": "Maximum characters to include per active/attached file in chat context. Lower values improve prompt evaluation speed."
+        },
+        "alGenius.contextWindow": {
+          "type": "number",
+          "default": 8192,
+          "description": "Ollama context window (num_ctx). Must be large enough to hold the system prompt (~3000 tokens for AL mode) or Ollama loses its KV cache every turn causing severe slowdowns. 8192 is safe for most models. Lower to 4096 if you see VRAM issues."
+        },
+        "alGenius.keepAlive": {
+          "type": "string",
+          "default": "30m",
+          "description": "How long Ollama should keep the model loaded in VRAM between requests (e.g. '5m', '30m', '24h', '-1' for forever). Avoids the 5-20s cold-reload delay on every other chat turn."
+        },
+        "alGenius.preloadOnActivate": {
+          "type": "boolean",
+          "default": true,
+          "description": "Send a tiny no-op request to Ollama on extension activation so the model is already warm when you ask your first question."
+        },
+        "alGenius.temperature": {
+          "type": "number",
+          "default": 0.3,
+          "description": "Temperature for code generation (0.0 = deterministic, 1.0 = creative)",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "alGenius.streamResponse": {
+          "type": "boolean",
+          "default": true,
+          "description": "Stream responses in real-time"
+        },
+        "alGenius.enhancePrompts": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically rewrite short / vague user prompts into precise AL specifications before sending them to the model. Improves output quality but adds one extra LLM round-trip per message (slower first-token time). Toggle per-chat via the sparkle button."
+        },
+        "alGenius.showInlineCodeLens": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show inline Keep / Undo CodeLens above every AL Genius edit (similar to GitHub Copilot's inline edit bar)."
+        },
+        "alGenius.previewBeforeApply": {
+          "type": "boolean",
+          "default": false,
+          "description": "Show a diff preview (current file vs. proposed change) before AL Genius applies any insert, replace, or file creation. Useful for cautious workflows; disabled by default for speed."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "eslint": "^8.56.0",
+    "typescript": "^5.3.0",
+    "@vscode/vsce": "^2.22.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/TabrezAjaz/al-genius.git"
+  },
+  "bugs": {
+    "url": "https://github.com/TabrezAjaz/al-genius/issues"
+  },
+  "homepage": "https://github.com/TabrezAjaz/al-genius#readme",
+  "license": "MIT"
+}

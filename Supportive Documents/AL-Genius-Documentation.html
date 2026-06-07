@@ -1,0 +1,1576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AL Genius - Complete Documentation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+<style>
+  :root {
+    --bg: #0d1117;
+    --bg-elev: #161b22;
+    --bg-elev-2: #1c2129;
+    --bg-card: #161b22;
+    --border: #30363d;
+    --border-soft: #21262d;
+    --text: #e6edf3;
+    --text-soft: #b1bac4;
+    --text-muted: #7d8590;
+    --accent: #7c3aed;
+    --accent-2: #06b6d4;
+    --accent-3: #f59e0b;
+    --success: #22c55e;
+    --warning: #f59e0b;
+    --error: #ef4444;
+    --info: #3b82f6;
+    --code-bg: #0b0f14;
+    --shadow: 0 4px 24px rgba(0,0,0,0.4);
+    --radius: 10px;
+    --radius-sm: 6px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  code, pre, .mono { font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace; }
+
+  /* ---------------- Layout ---------------- */
+  .container {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    max-width: 1500px;
+    margin: 0 auto;
+    min-height: 100vh;
+  }
+
+  /* ---------------- Sidebar ---------------- */
+  .sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    background: var(--bg-elev);
+    border-right: 1px solid var(--border);
+    padding: 24px 18px;
+  }
+
+  .sidebar h1 {
+    font-size: 18px;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 4px;
+  }
+
+  .sidebar .version {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 18px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .nav-section {
+    margin-top: 14px;
+    margin-bottom: 4px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    padding: 0 8px;
+  }
+
+  .sidebar nav a {
+    color: var(--text-soft);
+    text-decoration: none;
+    padding: 6px 10px;
+    font-size: 13px;
+    border-radius: var(--radius-sm);
+    transition: all 0.15s ease;
+    display: block;
+  }
+
+  .sidebar nav a:hover {
+    background: var(--bg-elev-2);
+    color: var(--text);
+  }
+
+  .sidebar nav a.active {
+    background: linear-gradient(90deg, rgba(124,58,237,0.18), transparent);
+    color: var(--accent-2);
+    border-left: 2px solid var(--accent);
+    padding-left: 8px;
+  }
+
+  /* ---------------- Main ---------------- */
+  main {
+    padding: 40px 56px 80px;
+    max-width: 1100px;
+  }
+
+  /* ---------------- Hero ---------------- */
+  .hero {
+    position: relative;
+    padding: 48px 40px;
+    background: linear-gradient(135deg, rgba(124,58,237,0.18), rgba(6,182,212,0.12));
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    margin-bottom: 40px;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(124,58,237,0.25), transparent 60%);
+    pointer-events: none;
+  }
+  .hero h1 {
+    font-size: 42px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #fff, var(--accent-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 12px;
+    position: relative;
+  }
+  .hero .tagline {
+    font-size: 18px;
+    color: var(--text-soft);
+    max-width: 640px;
+    position: relative;
+  }
+  .hero .badges {
+    margin-top: 22px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    position: relative;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 12px;
+    color: var(--text-soft);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .badge-success { color: var(--success); border-color: rgba(34,197,94,0.3); }
+  .badge-info    { color: var(--accent-2); border-color: rgba(6,182,212,0.3); }
+  .badge-warn    { color: var(--accent-3); border-color: rgba(245,158,11,0.3); }
+
+  /* ---------------- Sections ---------------- */
+  section {
+    margin-bottom: 56px;
+    scroll-margin-top: 16px;
+  }
+  h2 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+  }
+  h2 .icon { color: var(--accent-2); margin-right: 8px; }
+
+  h3 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-top: 28px;
+    margin-bottom: 14px;
+    color: var(--text);
+  }
+  h4 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-top: 18px;
+    margin-bottom: 10px;
+    color: var(--accent-2);
+  }
+  p { margin-bottom: 12px; color: var(--text-soft); }
+
+  /* ---------------- Cards ---------------- */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    transition: all 0.2s ease;
+  }
+  .card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+  }
+  .card .card-title {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card .card-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+  .card .card-cmd {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent-2);
+    background: var(--bg-elev-2);
+    padding: 3px 8px;
+    border-radius: 4px;
+    display: inline-block;
+  }
+
+  /* ---------------- Tables ---------------- */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 13px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  th, td {
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-soft);
+  }
+  th {
+    background: var(--bg-elev-2);
+    font-weight: 600;
+    color: var(--text);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  td { color: var(--text-soft); }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(255,255,255,0.02); }
+  td code, th code { font-size: 12px; }
+
+  /* ---------------- Code ---------------- */
+  pre {
+    background: var(--code-bg) !important;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px !important;
+    overflow-x: auto;
+    margin: 12px 0;
+    font-size: 13px !important;
+  }
+  code:not(pre code) {
+    background: var(--bg-elev-2);
+    color: var(--accent-2);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.9em;
+  }
+
+  /* ---------------- Callouts ---------------- */
+  .callout {
+    padding: 14px 18px;
+    border-left: 4px solid;
+    border-radius: 6px;
+    margin: 14px 0;
+    background: var(--bg-elev);
+  }
+  .callout-info    { border-color: var(--info);    background: rgba(59,130,246,0.06); }
+  .callout-warn    { border-color: var(--warning); background: rgba(245,158,11,0.06); }
+  .callout-error   { border-color: var(--error);   background: rgba(239,68,68,0.06); }
+  .callout-success { border-color: var(--success); background: rgba(34,197,94,0.06); }
+  .callout-title { font-weight: 600; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+
+  /* ---------------- Mermaid ---------------- */
+  .mermaid {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin: 16px 0;
+    overflow-x: auto;
+    text-align: center;
+  }
+
+  /* ---------------- Steps ---------------- */
+  .steps { list-style: none; padding: 0; counter-reset: step; }
+  .steps li {
+    position: relative;
+    padding-left: 44px;
+    margin-bottom: 14px;
+    counter-increment: step;
+  }
+  .steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 30px;
+    height: 30px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 13px;
+  }
+
+  /* ---------------- Misc ---------------- */
+  ul, ol { margin-left: 24px; margin-bottom: 12px; color: var(--text-soft); }
+  ul li, ol li { margin-bottom: 6px; }
+
+  .changelog-entry {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .changelog-entry:last-child { border-bottom: none; }
+  .changelog-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent-2);
+    margin-bottom: 4px;
+  }
+  .changelog-title { font-weight: 600; margin-bottom: 4px; }
+  .changelog-desc { font-size: 13px; color: var(--text-muted); }
+
+  .feature-flag {
+    display: inline-block;
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-left: 6px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+  .flag-shipped { background: rgba(34,197,94,0.15); color: var(--success); }
+  .flag-planned { background: rgba(245,158,11,0.15); color: var(--warning); }
+  .flag-beta    { background: rgba(59,130,246,0.15); color: var(--info); }
+
+  hr { border: none; border-top: 1px solid var(--border); margin: 30px 0; }
+
+  /* ---------------- Responsive ---------------- */
+  @media (max-width: 900px) {
+    .container { grid-template-columns: 1fr; }
+    .sidebar { position: relative; height: auto; }
+    main { padding: 24px; }
+    .hero h1 { font-size: 32px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- =========== SIDEBAR =========== -->
+  <aside class="sidebar">
+    <h1>AL Genius</h1>
+    <div class="version">v0.1.0 • Living Document</div>
+    <nav>
+      <div class="nav-section">Getting Started</div>
+      <a href="#overview">Overview</a>
+      <a href="#what-is">What is AL Genius</a>
+      <a href="#prerequisites">Prerequisites</a>
+      <a href="#installation">Installation</a>
+      <a href="#first-run">First Run</a>
+
+      <div class="nav-section">Architecture</div>
+      <a href="#architecture">System Architecture</a>
+      <a href="#module-map">Module Map</a>
+      <a href="#data-flow">Data Flow</a>
+      <a href="#chat-flow">Chat Turn Flow</a>
+
+      <div class="nav-section">Features</div>
+      <a href="#feature-chat">AI Chat</a>
+      <a href="#feature-wizards">Wizards (Table/Page/Codeunit)</a>
+      <a href="#feature-solution">Build Solution</a>
+      <a href="#feature-codereview">Code Review / Explain / Fix</a>
+      <a href="#feature-projectreview">Project &amp; Changes Review</a>
+      <a href="#feature-generate">Object / Test / Doc Generation</a>
+      <a href="#feature-events">Event Subscribers + Dead Detection</a>
+      <a href="#feature-cleanup">AI Cleanup</a>
+      <a href="#feature-autofix">Auto-Fix Loop</a>
+      <a href="#feature-editsession">Apply Pipeline / EditSession</a>
+      <a href="#feature-modelpicker">Multi-LLM Model Picker</a>
+
+      <div class="nav-section">LLM Layer</div>
+      <a href="#llm-architecture">Provider Architecture</a>
+      <a href="#llm-providers">Built-in Providers</a>
+      <a href="#llm-options">LlmOptions / Tuning</a>
+      <a href="#llm-secrets">API Key Storage</a>
+
+      <div class="nav-section">Modes & Length</div>
+      <a href="#modes">Chat Modes (Agent/Ask/Plan)</a>
+      <a href="#length">Response Length Presets</a>
+
+      <div class="nav-section">Reference</div>
+      <a href="#commands">All Commands</a>
+      <a href="#settings">All Settings</a>
+      <a href="#keybindings">Status Bar & UI</a>
+
+      <div class="nav-section">Performance</div>
+      <a href="#perf-history">Optimization History</a>
+      <a href="#perf-tips">Performance Tips</a>
+
+      <div class="nav-section">Project</div>
+      <a href="#build">Build & Package</a>
+      <a href="#troubleshooting">Troubleshooting</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="#changelog">Change Log</a>
+    </nav>
+  </aside>
+
+  <!-- =========== MAIN =========== -->
+  <main>
+
+    <!-- =========== HERO =========== -->
+    <div class="hero">
+      <h1>AL Genius</h1>
+      <p class="tagline">
+        AI-powered Business Central AL development assistant. Local-first via Ollama,
+        cloud-ready (OpenAI / Anthropic / Groq / OpenRouter / custom). Built for VS Code.
+      </p>
+      <div class="badges">
+        <span class="badge badge-success">● v0.1.0</span>
+        <span class="badge badge-info">VS Code ≥ 1.85</span>
+        <span class="badge">Node ≥ 16</span>
+        <span class="badge badge-warn">Living Doc</span>
+        <span class="badge">Last updated: 2026-06-07</span>
+      </div>
+    </div>
+
+    <!-- =========== OVERVIEW =========== -->
+    <section id="overview">
+      <h2><span class="icon">📖</span>Overview</h2>
+      <p>
+        AL Genius is a Visual Studio Code extension that brings a full AI workflow to
+        Microsoft Dynamics 365 Business Central AL developers. It runs entirely on your
+        machine by default (via <a href="https://ollama.com" target="_blank">Ollama</a>),
+        and can optionally use cloud LLMs when you need extra power.
+      </p>
+      <div class="grid">
+        <div class="card">
+          <div class="card-title">🔒 Privacy First</div>
+          <div class="card-desc">Default Ollama backend - code never leaves your machine unless you opt into cloud.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">⚡ Multi-LLM</div>
+          <div class="card-desc">Ollama, OpenAI, Anthropic, Groq, OpenRouter, DeepSeek, Mistral, Together, custom endpoints.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">🛠️ Apply Pipeline</div>
+          <div class="card-desc">AI-generated code is materialised into real .al files with diff preview, Keep/Undo CodeLens.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">🧠 Domain Aware</div>
+          <div class="card-desc">Strict AL prompt rules (AL0118, AA0137, AA0228, AS0011, AS0020) baked in.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========== WHAT IS =========== -->
+    <section id="what-is">
+      <h2><span class="icon">🤖</span>What is AL Genius</h2>
+      <p>
+        AL Genius is built around a <strong>single chat surface</strong> plus a curated set of
+        <strong>command-driven workflows</strong> that each target a real BC dev pain point:
+      </p>
+      <ul>
+        <li><strong>Blank file syndrome</strong> - wizards + Build Solution generate complete object trees</li>
+        <li><strong>Compiler error fatigue</strong> - Auto-Fix loop iterates until diagnostics clear</li>
+        <li><strong>Event subscriber discovery</strong> - index .alpackages, detect dead subscribers, AI-generate new ones</li>
+        <li><strong>Code archaeology</strong> - Explain, Review, Doc-comment any AL code</li>
+        <li><strong>Convention drift</strong> - 12-category AI Cleanup enforces Microsoft style</li>
+      </ul>
+    </section>
+
+    <!-- =========== PREREQUISITES =========== -->
+    <section id="prerequisites">
+      <h2><span class="icon">📦</span>Prerequisites</h2>
+      <table>
+        <thead>
+          <tr><th>Requirement</th><th>Version</th><th>Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>VS Code</td><td>≥ 1.85.0</td><td>Engine declared in <code>package.json</code></td></tr>
+          <tr><td>Node.js</td><td>≥ 16</td><td>Build only; runtime ships compiled JS</td></tr>
+          <tr><td>TypeScript</td><td>5.3+</td><td>Dev dependency</td></tr>
+          <tr><td>Ollama</td><td>latest</td><td>For local LLM. Cloud-only users can skip.</td></tr>
+          <tr><td>AL Language Extension</td><td>latest (Microsoft)</td><td>For diagnostics, .al language ID</td></tr>
+          <tr><td>RAM</td><td>≥ 8 GB</td><td>16 GB recommended for 7B+ models</td></tr>
+          <tr><td>VRAM (GPU)</td><td>≥ 6 GB</td><td>Optional but ~5-10× faster than CPU</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- =========== INSTALLATION =========== -->
+    <section id="installation">
+      <h2><span class="icon">⚙️</span>Installation</h2>
+      <h3>Option A: Install from VSIX (recommended during preview)</h3>
+      <ol class="steps">
+        <li>Open VS Code → Extensions panel</li>
+        <li>Click the <code>···</code> menu → <strong>Install from VSIX...</strong></li>
+        <li>Pick <code>al-genius-0.1.0.vsix</code> from the project root</li>
+        <li>Reload VS Code when prompted</li>
+      </ol>
+
+      <h3>Option B: Install Ollama (for local LLM)</h3>
+      <pre><code class="language-bash"># Windows
+winget install Ollama.Ollama
+
+# macOS
+brew install ollama
+
+# Linux
+curl -fsSL https://ollama.com/install.sh | sh
+
+# Pull the recommended AL model (~8 GB)
+ollama pull deepseek-coder-v2:latest
+</code></pre>
+
+      <div class="callout callout-success">
+        <div class="callout-title">✅ Verify install</div>
+        Run <code>AL Genius: Check Ollama Connection</code> from the Command Palette.
+      </div>
+    </section>
+
+    <!-- =========== FIRST RUN =========== -->
+    <section id="first-run">
+      <h2><span class="icon">🚀</span>First Run</h2>
+      <ol class="steps">
+        <li>Open any AL workspace</li>
+        <li>Click the <strong>AL Genius hubot icon</strong> in the Activity Bar (left)</li>
+        <li>The chat opens in the sidebar - click <strong>↗ Pop Out</strong> to dock it as an editor tab</li>
+        <li>Pick a model via the toolbar's <strong>model button</strong> (defaults to <code>deepseek-coder-v2:latest</code>)</li>
+        <li>Choose response length: <strong>Fast</strong> / <strong>Balanced</strong> / <strong>Full</strong></li>
+        <li>Ask anything AL-related, or click a wizard button to scaffold an object</li>
+      </ol>
+    </section>
+
+    <!-- =========== ARCHITECTURE =========== -->
+    <section id="architecture">
+      <h2><span class="icon">🏗️</span>System Architecture</h2>
+      <p>
+        AL Genius follows a <strong>layered architecture</strong>: a thin VS Code shell wraps a
+        provider-agnostic LLM layer, which is driven by a webview chat UI and a set of
+        feature orchestrators. Apply operations route through a unified EditSession.
+      </p>
+
+      <div class="mermaid">
+graph TB
+    subgraph "VS Code Shell"
+      A[extension.ts<br/>activate]
+      B[ALGeniusChatProvider<br/>WebviewView + WebviewPanel]
+      C[Command Registrations]
+      D[Status Bar Item]
+    end
+
+    subgraph "LLM Abstraction"
+      E[LlmManager<br/>singleton]
+      F[LlmProvider interface]
+      G[OllamaProvider]
+      H[OpenAiCompatProvider]
+      I[AnthropicProvider]
+      J[SecretsStore<br/>VS Code SecretStorage]
+    end
+
+    subgraph "Feature Orchestrators"
+      K[Wizards]
+      L[Solution Planner]
+      M[Cleanup]
+      N[AutoFix]
+      O[Events]
+    end
+
+    subgraph "Apply Pipeline"
+      P[alFileParser]
+      Q[alFileCreator]
+      R[alInserter]
+      S[EditSession]
+      T[editCodeLens]
+      U[diffPreview]
+    end
+
+    A --&gt; B
+    A --&gt; C
+    A --&gt; D
+    A --&gt; E
+    B --&gt; E
+    C --&gt; K &amp; L &amp; M &amp; N &amp; O
+    E --&gt; F
+    F --&gt; G &amp; H &amp; I
+    E --&gt; J
+    K &amp; L &amp; M &amp; N --&gt; E
+    B --&gt; P
+    P --&gt; Q
+    P --&gt; R
+    Q &amp; R --&gt; S
+    S --&gt; T
+    S --&gt; U
+      </div>
+    </section>
+
+    <!-- =========== MODULE MAP =========== -->
+    <section id="module-map">
+      <h2><span class="icon">🗺️</span>Module Map</h2>
+      <table>
+        <thead>
+          <tr><th>Folder</th><th>Responsibility</th><th>Key files</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>src/</code></td><td>Extension entry + apply pipeline + chat</td><td>extension.ts, chatStorage.ts, alFileCreator.ts, alFileParser.ts, alInserter.ts, editTracker.ts, editCodeLens.ts, diffPreview.ts</td></tr>
+          <tr><td><code>src/webview/</code></td><td>Chat UI (sidebar + editor panel)</td><td>chatPanel.ts</td></tr>
+          <tr><td><code>src/llm/</code></td><td>Provider-agnostic LLM layer</td><td>llmProvider.ts, llmRegistry.ts, modelPicker.ts, secretsStore.ts</td></tr>
+          <tr><td><code>src/llm/providers/</code></td><td>Concrete LLM backends</td><td>ollamaProvider.ts, openAiCompatProvider.ts, anthropicProvider.ts</td></tr>
+          <tr><td><code>src/ollama/</code></td><td>Raw Ollama HTTP client</td><td>ollamaClient.ts</td></tr>
+          <tr><td><code>src/modes/</code></td><td>Agent / Ask / Plan mode defs</td><td>chatModes.ts</td></tr>
+          <tr><td><code>src/prompts/</code></td><td>AL system prompts + enhancer</td><td>alPrompts.ts, promptEnhancer.ts</td></tr>
+          <tr><td><code>src/commands/</code></td><td>Single-command features</td><td>explainCode, fixError, generateDocs, generateObject, generateTest, reviewCode, translateToAL, projectReview</td></tr>
+          <tr><td><code>src/wizards/</code></td><td>Multi-step input wizards + form webviews + symbol reader</td><td>tableWizard, tableFormWebview, codeunitWizard, codeunitFormWebview, pageWizard, pageFormWebview, tableScanner, appTableReader, objectIdAllocator, promptBuilder</td></tr>
+          <tr><td><code>src/solution/</code></td><td>Multi-object solution planner</td><td>solutionPlanner, solutionExecutor, solutionOrchestrator, solutionPrompts, solutionTypes</td></tr>
+          <tr><td><code>src/cleanup/</code></td><td>12-category AI code cleanup</td><td>cleanupOrchestrator, cleanupCategories, cleanupPrompts</td></tr>
+          <tr><td><code>src/autofix/</code></td><td>Live-diagnostics fix loop</td><td>autoFixOrchestrator, codeActionProvider, diagnosticsScanner, fixPrompts</td></tr>
+          <tr><td><code>src/events/</code></td><td>Event subscribers + dead detection</td><td>eventIndexer, eventOrchestrator, subscriberBuilder, deadDetector, appSymbolReader, zipReader</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- =========== DATA FLOW =========== -->
+    <section id="data-flow">
+      <h2><span class="icon">🔁</span>Data Flow</h2>
+      <p>
+        Every user action flows through the same four stages: <strong>Input → Prompt → LLM → Apply</strong>.
+        This consistency makes adding new features cheap.
+      </p>
+      <div class="mermaid">
+flowchart LR
+    A[User Input<br/>UI / Command / Wizard] --&gt; B[Prompt Build<br/>system + context + history]
+    B --&gt; C[LlmManager.getProvider]
+    C --&gt; D[provider.chatStream<br/>with AbortSignal]
+    D --&gt; E{Output type?}
+    E --&gt;|Chat text| F[Webview render]
+    E --&gt;|AL code| G[alFileParser]
+    G --&gt; H{New file or insert?}
+    H --&gt;|new| I[alFileCreator]
+    H --&gt;|insert| J[alInserter]
+    I &amp; J --&gt; K[EditSession]
+    K --&gt; L[editCodeLens<br/>Keep / Undo bar]
+      </div>
+    </section>
+
+    <!-- =========== CHAT FLOW =========== -->
+    <section id="chat-flow">
+      <h2><span class="icon">💬</span>Chat Turn Flow</h2>
+      <p>One end-to-end chat turn, exactly as implemented in <code>chatPanel.ts → handleUserMessage()</code>:</p>
+      <div class="mermaid">
+sequenceDiagram
+    autonumber
+    participant U as User
+    participant W as Webview
+    participant H as Extension Host
+    participant LLM as Provider
+    U-&gt;&gt;W: type message + Enter
+    W-&gt;&gt;H: postMessage {type:'sendMessage'}
+    H-&gt;&gt;H: resolve provider + mode + length
+    opt enhance prompt ON
+      H-&gt;&gt;LLM: enhanceUserPrompt (Ollama)
+      LLM--&gt;&gt;H: enhanced text
+    end
+    H-&gt;&gt;H: detect AL intent
+    H-&gt;&gt;H: build context (active file + attachments, capped)
+    H-&gt;&gt;H: build wireMessages (last 6 history)
+    H-&gt;&gt;H: create AbortController
+    H-&gt;&gt;W: postMessage {type:'startResponse'}
+    H-&gt;&gt;LLM: chatStream(messages, systemPrompt, opts, signal)
+    loop streaming
+      LLM--&gt;&gt;H: chunk
+      H-&gt;&gt;W: streamChunk
+      W-&gt;&gt;W: throttled render (80ms)
+    end
+    LLM--&gt;&gt;H: end
+    H-&gt;&gt;W: endResponse
+    H-&gt;&gt;H: persist to ChatStorage
+      </div>
+    </section>
+
+    <!-- =========== FEATURE: CHAT =========== -->
+    <section id="feature-chat">
+      <h2><span class="icon">💬</span>Feature - AI Chat</h2>
+      <p>
+        Dual-surface chat: a <strong>sidebar WebviewView</strong> and an
+        <strong>editor WebviewPanel</strong> (Pop Out). They share the same HTML, state,
+        and message handler. Whichever is most recently focused becomes the broadcast target.
+      </p>
+      <h3>UI Anatomy</h3>
+      <ul>
+        <li>Header: chat title, ↗ Pop Out, + New, 🕓 History</li>
+        <li>Chat container with smart auto-scroll (sticks to bottom only when near bottom)</li>
+        <li>Toolbar: <strong>Mode</strong> (Agent/Ask/Plan) · <strong>Model</strong> · <strong>Response Length</strong> (Fast/Balanced/Full)</li>
+        <li>Input area: 📎 Attach, ✨ Enhance toggle, textarea, Send / ■ Stop</li>
+        <li>Status bar: Ready - model · mode · length</li>
+      </ul>
+      <h3>Key behaviours</h3>
+      <ul>
+        <li><strong>Streaming render throttle</strong>: 80ms interval to keep typing smooth on long answers</li>
+        <li><strong>Smart auto-scroll</strong>: user can scroll up freely; auto-follow resumes when they return to the bottom</li>
+        <li><strong>AbortController</strong>: Stop button destroys the underlying HTTP socket instantly; Send button re-enables immediately</li>
+        <li><strong>History cap</strong>: only the last 6 messages are sent on the wire (prevents unbounded context)</li>
+        <li><strong>Per-file context cap</strong>: configurable via <code>alGenius.contextFileMaxChars</code></li>
+      </ul>
+    </section>
+
+    <!-- =========== FEATURE: WIZARDS =========== -->
+    <section id="feature-wizards">
+      <h2><span class="icon">🪄</span>Feature - Wizards <span class="feature-flag flag-shipped">SHIPPED</span></h2>
+      <h3>Table Wizard <span class="feature-flag flag-shipped">FORM UI</span></h3>
+      <p>
+        Rich <strong>webview form</strong> - all fields visible on one screen instead of step-by-step prompts.
+        Implemented in <code>src/wizards/tableFormWebview.ts</code> using a VS Code webview panel
+        styled with native theme variables.
+      </p>
+      <ul>
+        <li><strong>Object Basics</strong>: Object ID (auto-suggested next free), Name, Caption, Description, Table-level DataClassification</li>
+        <li><strong>Dynamic Field rows</strong>: Add / remove fields on the fly</li>
+        <li><strong>Per-field</strong>: Name, Type (dropdown of 18 AL types + Custom...), Caption, DataClassification, NotBlank toggle, PK star toggle (★/☆)</li>
+        <li><strong>Multi-column primary key</strong>: Click ☆ to add any field to the PK</li>
+        <li><strong>Custom types</strong>: Pick <em>Custom...</em> in the Type dropdown to enter any AL type (e.g. <code>Enum "Order Status"</code>)</li>
+        <li><strong>Extras</strong>: Free-text textarea for additional requirements (FlowFields, OnInsert validations, etc.)</li>
+        <li><strong>Validation</strong>: Inline banner shows errors before submit (name required, ID positive integer, at least one field, name ≤ 30 chars)</li>
+        <li><strong>Auto-focus</strong>: Name field focuses on open for keyboard-first flow</li>
+      </ul>
+      <p>
+        On <em>✨ Generate Table</em>, the form posts a structured payload back to the extension host,
+        which feeds it into the existing <code>buildTablePrompt()</code> with rich extras
+        (per-field rules, PK columns, table-level DC) appended, then routes through the chat.
+      </p>
+      <div class="callout callout-info">
+        <div class="callout-title">ℹ️ Legacy QuickPick still available</div>
+        Power users who prefer keyboard-only flow can run
+        <code>AL Genius: New Table (Step-by-step QuickPick)</code> for the original
+        step-by-step InputBox / QuickPick wizard.
+      </div>
+
+      <h3>Codeunit Wizard <span class="feature-flag flag-shipped">FORM UI</span></h3>
+      <p>
+        Rich webview form (<code>src/wizards/codeunitFormWebview.ts</code>) replacing the
+        step-by-step QuickPick flow. All inputs visible at once.
+      </p>
+      <ul>
+        <li><strong>Object Basics</strong>: Object ID (auto-suggested), Name, Purpose (textarea)</li>
+        <li><strong>SingleInstance toggle</strong>: Checkbox sets <code>SingleInstance = true</code></li>
+        <li><strong>Procedures</strong>: Dynamic rows. Each row is one full procedure signature</li>
+        <li><strong>Event subscriber hints</strong>: Free-text textarea - LLM uses these to generate <code>[EventSubscriber]</code> attributes</li>
+        <li><strong>Extras</strong>: Additional requirements textarea</li>
+      </ul>
+      <p>
+        Legacy QuickPick available as <code>AL Genius: New Codeunit (Step-by-step QuickPick)</code>
+        (<code>alGenius.wizardCodeunitQuickPick</code>).
+      </p>
+      <h3>Page Wizard <span class="feature-flag flag-shipped">FORM UI</span></h3>
+      <p>
+        Rich webview form (<code>src/wizards/pageFormWebview.ts</code>) replacing the 11-step QuickPick.
+        Dynamic sections that show/hide based on selected Page Type, workspace table auto-complete,
+        and clickable field/action chips.
+      </p>
+      <ul>
+        <li><strong>Page Type dropdown</strong>: All 12 BC page types (Card, List, Document, ListPart, CardPart, Worksheet, ConfirmationDialog, StandardDialog, NavigatePage, RoleCenter, API, HeadlinePart)</li>
+        <li><strong>Smart visibility</strong>: Source Table + Fields hidden for types that don't need them; Card Page ID only for List; Editable only for List/Worksheet</li>
+        <li><strong>Object Basics</strong>: Object ID (auto-suggested), Name, Caption, Application Area, Usage Category (auto-default per page type)</li>
+        <li><strong>Source Table</strong>: Auto-complete <code>&lt;datalist&gt;</code> populated from <code>scanAllTables()</code> &mdash; merges workspace tables AND every table from <code>.alpackages/*.app</code> (Base App, System App, Business Foundation). So Customer, Vendor, Item, Sales Header, etc. all appear in the picker.</li>
+        <li><strong>Field chips</strong>: When a known table is selected, all its fields render as toggle chips - click to add to the layout in order. Works for both workspace tables and symbol-package tables.</li>
+        <li><strong>Custom fields</strong>: Comma-separated input for fields the scanner did not find</li>
+        <li><strong>Action chips</strong>: 14 common BC actions (New, Edit, View, Delete, Post, Reopen, Release, Approve, etc.) as multi-select chips + custom action input</li>
+        <li><strong>FactBoxes toggle</strong>: Adds <code>area(FactBoxes)</code> with related-record parts</li>
+        <li><strong>Editable toggle</strong>: For List / Worksheet pages</li>
+      </ul>
+      <p>The form posts a structured payload that flows through the same <code>buildPagePrompt()</code> used by the QuickPick wizard.</p>
+      <p>
+        Legacy QuickPick (11-step flow) preserved as
+        <code>AL Genius: New Page (Step-by-step QuickPick)</code>
+        (<code>alGenius.wizardPageQuickPick</code>).
+      </p>
+
+      <div class="callout callout-info">
+        <div class="callout-title">ℹ️ Symbol package reader</div>
+        <code>src/wizards/appTableReader.ts</code> reuses the existing
+        <code>events/zipReader.ts</code> to crack each <code>.app</code> file, extract
+        <code>SymbolReference.json</code>, and map every <code>Tables[]</code> entry
+        plus its <code>Fields[]</code> into the same <code>ScannedTable</code> shape
+        the workspace scanner uses. De-dupes on name (workspace wins over symbol
+        package). Triggered automatically by the Page form.
+      </div>
+    </section>
+
+    <!-- =========== FEATURE: SOLUTION =========== -->
+    <section id="feature-solution">
+      <h2><span class="icon">🧠</span>Feature - Build Solution from Description <span class="feature-flag flag-shipped">SHIPPED</span></h2>
+      <p>
+        Describe a feature in natural language; the planner emits a multi-object solution
+        (tables, pages, codeunits) and the executor materialises them as real files
+        through the apply pipeline.
+      </p>
+      <h4>Files</h4>
+      <ul>
+        <li><code>solutionPlanner.ts</code> - calls LLM with planner prompt, parses structured plan</li>
+        <li><code>solutionExecutor.ts</code> - for each plan item, generates code and routes to <code>alFileCreator</code></li>
+        <li><code>solutionOrchestrator.ts</code> - public command entry point</li>
+        <li><code>solutionPrompts.ts</code> + <code>solutionTypes.ts</code></li>
+      </ul>
+    </section>
+
+    <!-- =========== FEATURE: CODE REVIEW =========== -->
+    <section id="feature-codereview">
+      <h2><span class="icon">🔍</span>Feature - Review / Explain / Fix <span class="feature-flag flag-shipped">SHIPPED</span></h2>
+      <h3>Review Code</h3>
+      <p>
+        Sends the selected (or full) file to the model with <code>AL_CODE_REVIEW_PROMPT</code>.
+        Output is structured: Critical / Performance / Best Practice / Rating.
+      </p>
+      <h3>Explain Code</h3>
+      <p>Selected AL code → structured explanation (what / how / patterns / dependencies).</p>
+      <h3>Fix Error</h3>
+      <p>
+        Reads VS Code diagnostics for the current file or selection, sends them to the model
+        with <code>AL_ERROR_FIX_PROMPT</code>, and returns the corrected block.
+      </p>
+    </section>
+
+    <!-- =========== FEATURE: PROJECT REVIEW =========== -->
+    <section id="feature-projectreview">
+      <h2><span class="icon">📋</span>Feature - Project &amp; Changes Review <span class="feature-flag flag-shipped">SHIPPED</span></h2>
+      <p>
+        Two separate commands for solution-level code review beyond a single file.
+      </p>
+
+      <h3>Review Entire Project</h3>
+      <p>
+        Scans every <code>.al</code> file in the workspace, builds a compact skeleton
+        (object header + counts), picks the largest N objects for full inclusion,
+        and runs them through a structured project-review prompt. Output appears in a
+        new Markdown editor tab.
+      </p>
+      <ul>
+        <li><strong>Sections produced</strong>: Executive Summary, Architecture Observations, Critical Issues table, Cross-Cutting Concerns, Top Refactor Opportunities, Recommended Next Actions</li>
+        <li><strong>Excluded folders</strong>: <code>node_modules</code>, <code>.alpackages</code>, <code>.snapshots</code>, <code>out</code>, <code>bin</code>, <code>obj</code>, <code>dist</code></li>
+        <li><strong>Caps</strong>: 5000 files scanned; 8 largest objects sent in full; per-file snippet capped at ~2200 chars</li>
+        <li><strong>Token budget</strong>: contextWindow 8192, maxTokens 4096, temperature 0.2</li>
+        <li><strong>Cancellable</strong>: progress notification with Cancel button</li>
+      </ul>
+      <p>Command: <code>AL Genius: Review Entire Project (AI)</code> (<code>alGenius.reviewProject</code>)</p>
+      <p>Also available as a quick action button on the chat welcome screen: <strong>📋 Review Entire Project</strong></p>
+
+      <h3>Review Recent Changes</h3>
+      <p>
+        Lighter, faster review focused on what actually changed:
+      </p>
+      <ul>
+        <li>All currently unsaved (dirty) <code>.al</code> documents</li>
+        <li>All <code>.al</code> files modified on disk in the last 24 hours</li>
+      </ul>
+      <p>
+        Output sections: <em>What Changed</em>, <em>Issues to Address</em> (table), <em>Quality Gate Verdict</em>
+        (✅ Safe to commit / ⚠️ Needs minor fixes / ❌ Blockers present).
+      </p>
+      <p>Command: <code>AL Genius: Review Recent Changes (AI)</code> (<code>alGenius.reviewChanges</code>)</p>
+      <p>Quick action button: <strong>🔄 Review Recent Changes</strong></p>
+
+      <h4>Module</h4>
+      <pre><code class="language-typescript">// src/commands/projectReview.ts
+scanWorkspaceAlFiles()    // recursive .al scan with skeleton extraction
+summarizeAlFile()         // header + procedure/field/trigger/subscriber counts
+pickFullFiles()           // top N largest for full inclusion
+reviewProject(llm)        // full workspace review
+reviewChanges(llm)        // dirty + last 24h review</code></pre>
+
+      <div class="callout callout-info">
+        <div class="callout-title">ℹ️ Why a skeleton + top-N strategy?</div>
+        BC projects can have hundreds of <code>.al</code> files; no single LLM context
+        window holds them all. The skeleton gives the model a workspace map while the
+        full text of the biggest objects gives it concrete code to ground its review.
+      </div>
+    </section>
+
+    <!-- =========== FEATURE: GENERATION =========== -->
+    <section id="feature-generate">
+      <h2><span class="icon">🏗️</span>Feature - Object / Test / Doc Generation <span class="feature-flag flag-shipped">SHIPPED</span></h2>
+      <ul>
+        <li><strong>Generate AL Object</strong> - free-form description → any AL object via <code>AL_OBJECT_GENERATOR_PROMPT</code></li>
+        <li><strong>Generate Test Codeunit</strong> - current object → Test codeunit with GIVEN/WHEN/THEN</li>
+        <li><strong>Generate Documentation</strong> - adds <code>///</code> XML doc comments to public procedures</li>
+        <li><strong>Convert Requirement to AL Code</strong> - translateToAL: plain English → complete AL implementation</li>
+      </ul>
+    </section>
+
+    <!-- =========== FEATURE: EVENTS =========== -->
+    <section id="feature-events">
+      <h2><span class="icon">🔌</span>Feature - Event Subscribers + Dead Detection <span class="feature-flag flag-shipped">SHIPPED</span></h2>
+      <h3>Subscribe to Event (AI)</h3>
+      <ul>
+        <li><code>appSymbolReader.ts</code> + <code>zipReader.ts</code> read <code>.alpackages/*.app</code></li>
+        <li><code>eventIndexer.ts</code> builds an index of every event publisher</li>
+        <li><code>subscriberBuilder.ts</code> + <code>subscriberGenerator.ts</code> generate properly-typed subscriber code via the LLM</li>
+        <li><code>eventOrchestrator.ts</code> is the command entry</li>
+      </ul>
+      <h3>Detect Dead Subscribers (AI Fix)</h3>
+      <ul>
+        <li><code>subscriberScanner.ts</code> scans workspace for <code>[EventSubscriber(...)]</code></li>
+        <li><code>deadDetector.ts</code> compares to the publisher index - flags subscribers whose publisher no longer exists</li>
+        <li><code>deadSuggester.ts</code> asks the LLM for migration / removal advice</li>
+        <li><code>deadOrchestrator.ts</code> wraps the UX</li>
+      </ul>
+    </section>
+
+    <!-- =========== FEATURE: CLEANUP =========== -->
+    <section id="feature-cleanup">
+      <h2><span class="icon">✨</span>Feature - AI Cleanup <span class="feature-flag flag-shipped">SHIPPED</span></h2>
+      <p>12-category cleanup runs on the active file:</p>
+      <ul>
+        <li>Unused variables, dead code</li>
+        <li>Missing <code>Caption</code> / <code>ApplicationArea</code> / <code>ToolTip</code></li>
+        <li>Convert <code>WITH</code> blocks to <code>Rec.</code></li>
+        <li>Replace <code>SETRANGE</code> chains with <code>SetLoadFields</code> where applicable</li>
+        <li>Naming convention fixes</li>
+        <li>Magic numbers → enums / setup</li>
+        <li>Obsolete API replacements</li>
+        <li>... see <code>cleanupCategories.ts</code> for the full list</li>
+      </ul>
+      <p>Orchestrated by <code>cleanupOrchestrator.ts</code>, applied through EditSession with diff preview.</p>
+    </section>
+
+    <!-- =========== FEATURE: AUTOFIX =========== -->
+    <section id="feature-autofix">
+      <h2><span class="icon">🐛</span>Feature - Auto-Fix Loop <span class="feature-flag flag-shipped">SHIPPED</span></h2>
+      <p>Diagnostics-driven self-healing loop:</p>
+      <ol class="steps">
+        <li><code>diagnosticsScanner.ts</code> collects all AL errors / warnings</li>
+        <li><code>autoFixOrchestrator.ts</code> groups by file, asks LLM for fixes (with <code>fixPrompts.ts</code>)</li>
+        <li>Patches applied via EditSession; re-runs diagnostics</li>
+        <li>Repeats until clean or max iterations</li>
+      </ol>
+      <p>
+        Also available as a Code Action lightbulb via <code>codeActionProvider.ts</code> for
+        per-diagnostic fixes (<code>alGenius.fixSingleDiagnostic</code>).
+      </p>
+    </section>
+
+    <!-- =========== FEATURE: EDITSESSION =========== -->
+    <section id="feature-editsession">
+      <h2><span class="icon">🛠️</span>Feature - Apply Pipeline / EditSession <span class="feature-flag flag-shipped">SHIPPED</span></h2>
+      <p>
+        Every AI-produced AL change flows through a single pipeline. This is what makes
+        Keep / Undo, diff preview and CodeLens consistent everywhere.
+      </p>
+      <h4>Pipeline</h4>
+      <ul>
+        <li><code>alFileParser.ts</code> - parses object header (type, id, name)</li>
+        <li><code>alFileCreator.ts</code> - creates a new <code>.al</code> file under the right folder</li>
+        <li><code>alInserter.ts</code> - inserts a member into an existing object</li>
+        <li><code>editTracker.ts</code> - <code>EditSession</code> remembers every applied edit (range + original text)</li>
+        <li><code>editCodeLens.ts</code> - renders <code>✓ Keep</code> / <code>↶ Undo</code> CodeLens above each edit</li>
+        <li><code>diffPreview.ts</code> - optional diff modal (<code>alGenius.previewBeforeApply</code>)</li>
+      </ul>
+      <p>
+        Commands: <code>alGenius.viewPendingEdits</code>, <code>alGenius.keepAllEdits</code>, <code>alGenius.undoAllEdits</code>.
+      </p>
+    </section>
+
+    <!-- =========== FEATURE: MODEL PICKER =========== -->
+    <section id="feature-modelpicker">
+      <h2><span class="icon">🎛️</span>Feature - Multi-LLM Model Picker <span class="feature-flag flag-shipped">SHIPPED</span></h2>
+      <ul>
+        <li>QuickPick grouped by provider with separators</li>
+        <li>Local Ollama models (auto-discovered)</li>
+        <li>Built-in cloud catalogue (48+ models across 6 vendors)</li>
+        <li>User-added custom OpenAI-compatible endpoints</li>
+        <li>API key entry routed through VS Code SecretStorage (OS keychain)</li>
+      </ul>
+      <p>Commands: <code>alGenius.selectModel</code>, <code>alGenius.configureCloudModels</code>, <code>alGenius.addCustomEndpoint</code>, <code>alGenius.removeCustomEndpoint</code>.</p>
+    </section>
+
+    <!-- =========== LLM ARCHITECTURE =========== -->
+    <section id="llm-architecture">
+      <h2><span class="icon">🧩</span>LLM - Provider Architecture</h2>
+      <p>
+        <code>LlmProvider</code> is a strict interface implemented by every backend. The
+        <code>LlmManager</code> singleton picks the active provider per turn and caches it
+        until the model or API key changes.
+      </p>
+      <pre><code class="language-typescript">interface LlmProvider {
+  readonly id: string;
+  readonly model: string;
+  readonly displayName: string;
+  readonly local: boolean;
+  isAvailable(): Promise&lt;boolean&gt;;
+  chat(messages, systemPrompt?, opts?): Promise&lt;string&gt;;
+  chatStream(messages, systemPrompt?, opts?, signal?): AsyncGenerator&lt;string&gt;;
+  generate(prompt, systemPrompt?, opts?): Promise&lt;string&gt;;
+  generateStream(prompt, systemPrompt?, opts?, signal?): AsyncGenerator&lt;string&gt;;
+}</code></pre>
+    </section>
+
+    <!-- =========== LLM PROVIDERS =========== -->
+    <section id="llm-providers">
+      <h2><span class="icon">🌐</span>LLM - Built-in Providers</h2>
+      <table>
+        <thead><tr><th>Provider</th><th>Class</th><th>Auth</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Ollama</td><td><code>OllamaProvider</code></td><td>none</td><td>Local, default backend. Wraps <code>OllamaClient</code>.</td></tr>
+          <tr><td>OpenAI</td><td><code>OpenAiCompatProvider</code></td><td>Bearer</td><td><code>/v1/chat/completions</code></td></tr>
+          <tr><td>OpenRouter</td><td><code>OpenAiCompatProvider</code></td><td>Bearer</td><td>Sends HTTP-Referer + X-Title headers</td></tr>
+          <tr><td>Groq</td><td><code>OpenAiCompatProvider</code></td><td>Bearer</td><td>OpenAI-compatible</td></tr>
+          <tr><td>DeepSeek API</td><td><code>OpenAiCompatProvider</code></td><td>Bearer</td><td>OpenAI-compatible</td></tr>
+          <tr><td>Mistral</td><td><code>OpenAiCompatProvider</code></td><td>Bearer</td><td>OpenAI-compatible</td></tr>
+          <tr><td>Together AI</td><td><code>OpenAiCompatProvider</code></td><td>Bearer</td><td>OpenAI-compatible</td></tr>
+          <tr><td>Anthropic</td><td><code>AnthropicProvider</code></td><td>x-api-key</td><td><code>/v1/messages</code>, SSE stream parsing <code>content_block_delta</code></td></tr>
+          <tr><td>Custom</td><td><code>OpenAiCompatProvider</code></td><td>optional</td><td>User-added base URL; local flag skips key check</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- =========== LLM OPTIONS =========== -->
+    <section id="llm-options">
+      <h2><span class="icon">🎚️</span>LLM - LlmOptions / Tuning</h2>
+      <pre><code class="language-typescript">interface LlmOptions {
+  temperature?: number;
+  maxTokens?: number;
+  stop?: string[];
+  topP?: number;
+  /** Ollama only - must hold the entire system prompt or KV cache is invalidated. */
+  contextWindow?: number;
+}</code></pre>
+      <h4>Defaults set by chat panel per turn</h4>
+      <table>
+        <thead><tr><th>Intent</th><th>contextWindow</th><th>maxTokens</th><th>temperature</th></tr></thead>
+        <tbody>
+          <tr><td>AL request (Fast)</td><td>8192</td><td>512</td><td>0.3</td></tr>
+          <tr><td>AL request (Balanced)</td><td>8192</td><td>1024</td><td>0.3</td></tr>
+          <tr><td>AL request (Full)</td><td>8192</td><td>4096</td><td>0.3</td></tr>
+          <tr><td>Non-AL (Fast)</td><td>1024</td><td>≤ 256</td><td>0.2</td></tr>
+          <tr><td>Non-AL list/range (Balanced)</td><td>1024</td><td>≤ 1200 (auto)</td><td>0.2</td></tr>
+          <tr><td>Non-AL (Full)</td><td>1024</td><td>≤ 4096</td><td>0.2</td></tr>
+        </tbody>
+      </table>
+      <div class="callout callout-warn">
+        <div class="callout-title">⚠️ contextWindow trap</div>
+        Setting Ollama's <code>num_ctx</code> too small (e.g. 2048) silently truncates the
+        system prompt and forces a full KV-cache rebuild every turn (~100s slowdown).
+        Default is now 8192.
+      </div>
+    </section>
+
+    <!-- =========== LLM SECRETS =========== -->
+    <section id="llm-secrets">
+      <h2><span class="icon">🔐</span>LLM - API Key Storage</h2>
+      <p>
+        All API keys live in VS Code's <code>SecretStorage</code>, which delegates to the OS
+        keychain (Windows Credential Manager / macOS Keychain / Linux libsecret).
+      </p>
+      <pre><code class="language-typescript">// src/llm/secretsStore.ts
+initSecrets(context)
+getApiKey(providerId)
+setApiKey(providerId, key)
+clearApiKey(providerId)
+hasApiKey(providerId)
+// key prefix: 'alGenius.apikey.&lt;providerId&gt;'</code></pre>
+    </section>
+
+    <!-- =========== MODES =========== -->
+    <section id="modes">
+      <h2><span class="icon">🤖</span>Chat Modes</h2>
+      <table>
+        <thead><tr><th>Mode</th><th>Icon</th><th>Apply</th><th>Enhance</th><th>Behaviour</th></tr></thead>
+        <tbody>
+          <tr><td>Agent</td><td>🤖</td><td>✅</td><td>✅</td><td>Default. Can apply AL code to files.</td></tr>
+          <tr><td>Ask</td><td>💬</td><td>❌</td><td>❌</td><td>Q&amp;A only - never auto-applies.</td></tr>
+          <tr><td>Plan</td><td>📋</td><td>❌</td><td>❌</td><td>Asks clarifying questions, drafts a plan before code.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- =========== LENGTH =========== -->
+    <section id="length">
+      <h2><span class="icon">⚖️</span>Response Length Presets</h2>
+      <p>Toolbar dropdown - persisted per workspace.</p>
+      <table>
+        <thead><tr><th>Preset</th><th>Icon</th><th>AL max tokens</th><th>Non-AL cap</th><th>Use case</th></tr></thead>
+        <tbody>
+          <tr><td>Fast</td><td>⚡</td><td>512</td><td>256</td><td>Short replies, conversational</td></tr>
+          <tr><td>Balanced</td><td>⚖️</td><td>1024</td><td>≤ 1200 auto</td><td>Default - speed + quality</td></tr>
+          <tr><td>Full</td><td>📚</td><td>4096</td><td>4096</td><td>Long lists, large AL objects, deep explanations</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- =========== COMMANDS =========== -->
+    <section id="commands">
+      <h2><span class="icon">⌨️</span>All Commands</h2>
+      <table>
+        <thead><tr><th>Command ID</th><th>Title</th></tr></thead>
+        <tbody>
+          <tr><td><code>alGenius.openChat</code></td><td>Open AI Chat</td></tr>
+          <tr><td><code>alGenius.openChatInEditor</code></td><td>Open Chat in Editor (Right Side)</td></tr>
+          <tr><td><code>alGenius.newChat</code></td><td>New Chat</td></tr>
+          <tr><td><code>alGenius.openChatHistory</code></td><td>Open Chat History</td></tr>
+          <tr><td><code>alGenius.clearChatHistory</code></td><td>Clear All Saved Chats</td></tr>
+          <tr><td><code>alGenius.generateObject</code></td><td>Generate AL Object</td></tr>
+          <tr><td><code>alGenius.reviewCode</code></td><td>Review AL Code</td></tr>
+          <tr><td><code>alGenius.reviewProject</code></td><td>Review Entire Project (AI)</td></tr>
+          <tr><td><code>alGenius.reviewChanges</code></td><td>Review Recent Changes (AI)</td></tr>
+          <tr><td><code>alGenius.explainCode</code></td><td>Explain This Code</td></tr>
+          <tr><td><code>alGenius.fixError</code></td><td>Fix AL Error</td></tr>
+          <tr><td><code>alGenius.generateTest</code></td><td>Generate Test Codeunit</td></tr>
+          <tr><td><code>alGenius.generateDocComments</code></td><td>Generate Documentation</td></tr>
+          <tr><td><code>alGenius.translateToAL</code></td><td>Convert Requirement to AL Code</td></tr>
+          <tr><td><code>alGenius.checkOllamaStatus</code></td><td>Check Ollama Connection</td></tr>
+          <tr><td><code>alGenius.wizardTable</code></td><td>New Table (Wizard) - rich webview form</td></tr>
+          <tr><td><code>alGenius.wizardTableQuickPick</code></td><td>New Table (Step-by-step QuickPick)</td></tr>
+          <tr><td><code>alGenius.wizardCodeunit</code></td><td>New Codeunit (Wizard) - rich webview form</td></tr>
+          <tr><td><code>alGenius.wizardCodeunitQuickPick</code></td><td>New Codeunit (Step-by-step QuickPick)</td></tr>
+          <tr><td><code>alGenius.wizardPage</code></td><td>New Page (Wizard) - rich webview form</td></tr>
+          <tr><td><code>alGenius.wizardPageQuickPick</code></td><td>New Page (Step-by-step QuickPick)</td></tr>
+          <tr><td><code>alGenius.buildSolution</code></td><td>Build Solution from Description</td></tr>
+          <tr><td><code>alGenius.subscribeToEvent</code></td><td>Subscribe to Event (AI)</td></tr>
+          <tr><td><code>alGenius.refreshEventIndex</code></td><td>Refresh Event Index</td></tr>
+          <tr><td><code>alGenius.detectDeadSubscribers</code></td><td>Detect Dead Subscribers (AI Fix)</td></tr>
+          <tr><td><code>alGenius.cleanupActiveFile</code></td><td>Clean Up This File (AI)</td></tr>
+          <tr><td><code>alGenius.autoFixWorkspace</code></td><td>Auto-Fix AL Errors with AI</td></tr>
+          <tr><td><code>alGenius.fixAllInActiveFile</code></td><td>AI Fix All Errors in This File</td></tr>
+          <tr><td><code>alGenius.viewPendingEdits</code></td><td>Review Pending Edits (Keep / Undo)</td></tr>
+          <tr><td><code>alGenius.keepAllEdits</code></td><td>Keep All Pending Edits</td></tr>
+          <tr><td><code>alGenius.undoAllEdits</code></td><td>Undo All Pending Edits</td></tr>
+          <tr><td><code>alGenius.selectModel</code></td><td>Select AI Model</td></tr>
+          <tr><td><code>alGenius.configureCloudModels</code></td><td>Configure Cloud API Keys</td></tr>
+          <tr><td><code>alGenius.addCustomEndpoint</code></td><td>Add Custom AI Endpoint</td></tr>
+          <tr><td><code>alGenius.removeCustomEndpoint</code></td><td>Remove Custom AI Endpoint</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- =========== SETTINGS =========== -->
+    <section id="settings">
+      <h2><span class="icon">⚙️</span>All Settings</h2>
+      <table>
+        <thead><tr><th>Setting</th><th>Default</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><code>alGenius.ollamaEndpoint</code></td><td><code>http://localhost:11434</code></td><td>Ollama API endpoint URL</td></tr>
+          <tr><td><code>alGenius.model</code></td><td><code>deepseek-coder-v2:latest</code></td><td>Default Ollama model</td></tr>
+          <tr><td><code>alGenius.maxTokens</code></td><td><code>1024</code></td><td>Cap on LLM response tokens (overridden by length preset)</td></tr>
+          <tr><td><code>alGenius.contextFileMaxChars</code></td><td><code>6000</code></td><td>Max chars per attached/active file injected into chat context</td></tr>
+          <tr><td><code>alGenius.contextWindow</code></td><td><code>8192</code></td><td>Ollama <code>num_ctx</code>. Must hold the system prompt; 8192 safe for most models.</td></tr>
+          <tr><td><code>alGenius.keepAlive</code></td><td><code>30m</code></td><td>How long Ollama keeps model in VRAM (e.g. <code>5m</code>, <code>24h</code>, <code>-1</code> forever)</td></tr>
+          <tr><td><code>alGenius.preloadOnActivate</code></td><td><code>true</code></td><td>Fire a no-op request on activation so first chat is warm</td></tr>
+          <tr><td><code>alGenius.temperature</code></td><td><code>0.3</code></td><td>0.0 deterministic ↔ 1.0 creative</td></tr>
+          <tr><td><code>alGenius.streamResponse</code></td><td><code>true</code></td><td>Stream tokens in real-time</td></tr>
+          <tr><td><code>alGenius.enhancePrompts</code></td><td><code>false</code></td><td>Rewrite short prompts into precise specs (adds 1 round-trip)</td></tr>
+          <tr><td><code>alGenius.showInlineCodeLens</code></td><td><code>true</code></td><td>Show Keep / Undo CodeLens above every AI edit</td></tr>
+          <tr><td><code>alGenius.previewBeforeApply</code></td><td><code>false</code></td><td>Show diff modal before any insert/replace/create</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- =========== UI =========== -->
+    <section id="keybindings">
+      <h2><span class="icon">🖥️</span>Status Bar &amp; UI</h2>
+      <ul>
+        <li><strong>Status bar item</strong> - clicking opens chat in editor tab (<code>alGenius.openChatInEditor</code>)</li>
+        <li><strong>Activity bar icon</strong> - hubot icon, focuses sidebar chat view</li>
+        <li><strong>Editor context menu</strong> (when an .al file is open) - Explain / Review / Fix / Generate Test / Generate Documentation</li>
+        <li><strong>CodeLens</strong> - every AI edit shows <code>✓ Keep</code> / <code>↶ Undo</code></li>
+        <li><strong>Lightbulb</strong> - Code Action provider offers <code>✨ AI Fix this error</code> on AL diagnostics</li>
+      </ul>
+    </section>
+
+    <!-- =========== PERFORMANCE HISTORY =========== -->
+    <section id="perf-history">
+      <h2><span class="icon">📈</span>Performance - Optimization History</h2>
+
+      <div class="changelog-entry">
+        <div class="changelog-date">v0.1.0 - 2026-05-22</div>
+        <div class="changelog-title">⚖️ Fast / Balanced / Full toolbar preset</div>
+        <div class="changelog-desc">
+          User-facing response-length control. Persisted per workspace. Drives per-turn
+          <code>maxTokens</code> ceiling for both AL and non-AL paths.
+        </div>
+      </div>
+
+      <div class="changelog-entry">
+        <div class="changelog-date">v0.1.0 - 2026-05-22</div>
+        <div class="changelog-title">📜 Smart auto-scroll during streaming</div>
+        <div class="changelog-desc">
+          Stream no longer force-scrolls if the user has scrolled up. Auto-follow
+          resumes when the user returns near the bottom.
+        </div>
+      </div>
+
+      <div class="changelog-entry">
+        <div class="changelog-date">v0.1.0 - 2026-05-22</div>
+        <div class="changelog-title">🎯 Dynamic non-AL token budget</div>
+        <div class="changelog-desc">
+          Detects list/range prompts ("1 to 100") and raises the maxTokens cap so the
+          response is not truncated. Short conversational prompts still get the fast cap.
+        </div>
+      </div>
+
+      <div class="changelog-entry">
+        <div class="changelog-date">v0.1.0 - 2026-05-22</div>
+        <div class="changelog-title">⚡ Throttled stream rendering (80ms)</div>
+        <div class="changelog-desc">
+          Webview no longer re-renders the entire message on every chunk. Plain text uses
+          <code>textContent</code>; full markdown formatter kicks in only when code/heading
+          markers appear. Drastically reduces "typing slow" feel on long answers.
+        </div>
+      </div>
+
+      <div class="changelog-entry">
+        <div class="changelog-date">v0.1.0 - 2026-05-22</div>
+        <div class="changelog-title">🧠 Strict AL intent detection</div>
+        <div class="changelog-desc">
+          General Dynamics / NAV / BC questions no longer force the heavy AL system prompt.
+          Coding-intent terms trigger the AL path; explicit context (active file or attachment)
+          also forces AL mode.
+        </div>
+      </div>
+
+      <div class="changelog-entry">
+        <div class="changelog-date">v0.1.0 - 2026-05-22</div>
+        <div class="changelog-title">🪟 num_ctx 2048 → 8192 (critical fix)</div>
+        <div class="changelog-desc">
+          The previous 2048 ctx silently truncated the ~3000-token AL system prompt and forced
+          a full KV-cache rebuild on every turn (~100s). Raising to 8192 caches the system
+          prompt and subsequent turns reuse it (8-15s typical).
+        </div>
+      </div>
+
+      <div class="changelog-entry">
+        <div class="changelog-date">v0.1.0 - 2026-05-22</div>
+        <div class="changelog-title">🧵 LlmOptions threaded through OllamaProvider</div>
+        <div class="changelog-desc">
+          Previously <code>_opts</code> was ignored. Now <code>temperature</code>,
+          <code>maxTokens</code>, <code>contextWindow</code> properly forward to
+          <code>OllamaClient</code>.
+        </div>
+      </div>
+
+      <div class="changelog-entry">
+        <div class="changelog-date">v0.1.0 - 2026-05-22</div>
+        <div class="changelog-title">🗂️ History cap (last 6 messages)</div>
+        <div class="changelog-desc">
+          Prevents unbounded context growth over a long session.
+        </div>
+      </div>
+
+      <div class="changelog-entry">
+        <div class="changelog-date">v0.1.0 - 2026-05-21</div>
+        <div class="changelog-title">⏹️ True HTTP abort via AbortController</div>
+        <div class="changelog-desc">
+          Stop button now <code>req.destroy()</code>s the in-flight socket and the UI
+          instantly re-enables Send. Replaces the previous flag-based cancel that only
+          worked between chunks.
+        </div>
+      </div>
+
+      <div class="changelog-entry">
+        <div class="changelog-date">v0.1.0 - 2026-05-21</div>
+        <div class="changelog-title">📌 keep_alive + preload (warm model)</div>
+        <div class="changelog-desc">
+          Ollama keeps the model in VRAM for 30 min by default. Optional activation preload
+          fires a no-op request to remove first-question cold start.
+        </div>
+      </div>
+    </section>
+
+    <!-- =========== PERFORMANCE TIPS =========== -->
+    <section id="perf-tips">
+      <h2><span class="icon">🚀</span>Performance - Tips</h2>
+      <ul>
+        <li>Pick the smallest model that meets your quality bar (7B usually fine)</li>
+        <li>Keep VRAM warm: <code>alGenius.keepAlive</code> = <code>-1</code> for unlimited</li>
+        <li>Toggle <strong>Enhance</strong> off for quick questions - it adds a full extra round-trip</li>
+        <li>Use <strong>Fast</strong> length preset for conversational chat</li>
+        <li>Only enable the "Include active file" chip when the file is actually relevant</li>
+        <li>For huge files, lower <code>alGenius.contextFileMaxChars</code></li>
+      </ul>
+    </section>
+
+    <!-- =========== BUILD =========== -->
+    <section id="build">
+      <h2><span class="icon">🔨</span>Build &amp; Package</h2>
+      <pre><code class="language-bash">npm install
+npm run compile   # tsc -p ./
+npx vsce package --allow-missing-repository --no-dependencies</code></pre>
+      <p>Output: <code>al-genius-0.1.0.vsix</code> in the project root.</p>
+    </section>
+
+    <!-- =========== TROUBLESHOOTING =========== -->
+    <section id="troubleshooting">
+      <h2><span class="icon">🛟</span>Troubleshooting</h2>
+      <table>
+        <thead><tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>"Ollama is not running" error</td>
+            <td>Daemon stopped or wrong endpoint</td>
+            <td>Run <code>ollama serve</code>; check <code>alGenius.ollamaEndpoint</code></td>
+          </tr>
+          <tr>
+            <td>Response truncates mid-output ("give 1 to 100" stops at 34)</td>
+            <td>Length preset too small</td>
+            <td>Switch toolbar to <strong>Full</strong></td>
+          </tr>
+          <tr>
+            <td>First chat takes 60-120 s</td>
+            <td>Cold model load</td>
+            <td>Enable <code>alGenius.preloadOnActivate</code>; raise <code>keepAlive</code></td>
+          </tr>
+          <tr>
+            <td>Every chat takes 100 s, even short ones</td>
+            <td>Old <code>num_ctx</code> = 2048 cached</td>
+            <td>Reset <code>alGenius.contextWindow</code> to 8192 (now default)</td>
+          </tr>
+          <tr>
+            <td>Stop button doesn't free Send immediately</td>
+            <td>Pre-AbortController build</td>
+            <td>Reinstall the latest VSIX</td>
+          </tr>
+          <tr>
+            <td>Pop Out does nothing</td>
+            <td>Cached webview from old build</td>
+            <td>Latest build calls <code>openInEditor()</code> directly + command fallback</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- =========== ROADMAP =========== -->
+    <section id="roadmap">
+      <h2><span class="icon">🗓️</span>Roadmap</h2>
+      <h4>Phase A - next sprint <span class="feature-flag flag-planned">PLANNED</span></h4>
+      <ul>
+        <li>Page Wizard Phase B - visual webview field picker</li>
+        <li>Solution Templates Library - CRUD / Setup / Integration / Posting presets</li>
+        <li>AL Object Outline tree view</li>
+        <li>AI Inline Completions (ghost text)</li>
+      </ul>
+      <h4>Phase B - differentiators</h4>
+      <ul>
+        <li>Cross-Extension Dependency Explorer (webview graph)</li>
+        <li>Event Chain Visualizer (Mermaid)</li>
+        <li>Performance Analyzer (AI)</li>
+        <li>AI Refactor Suite (Extract Procedure/Variable, Inline, WITH→Rec, IF→CASE)</li>
+        <li>Security / Permission Auditor</li>
+      </ul>
+      <h4>Phase C - senior pack parity</h4>
+      <ul>
+        <li>Object ID &amp; Field Number Manager</li>
+        <li>XLIFF Translation Helper</li>
+        <li>Snippet Manager (AI-generated)</li>
+        <li>AL Formatter / Beautifier</li>
+        <li>Symbol Quick Search (natural language)</li>
+      </ul>
+      <h4>Phase D - aspirational</h4>
+      <ul>
+        <li>C/AL → AL migration</li>
+        <li>Upgrade Analyzer (v22 → v25 breaking changes)</li>
+        <li>AL Test Runner + coverage</li>
+        <li>Telemetry Event Generator</li>
+        <li>API Page Designer</li>
+        <li>Report Layout Helper</li>
+        <li>Sandbox Publish Helper</li>
+        <li>Multi-Repo Workspace Mode</li>
+      </ul>
+      <h4>Phase E - polish</h4>
+      <ul>
+        <li>First-Run Setup Wizard</li>
+        <li>Settings UI Webview</li>
+        <li>Status bar enhancements (token/model/queue)</li>
+        <li>Telemetry opt-in</li>
+        <li>Marketplace README + GIFs</li>
+      </ul>
+    </section>
+
+    <!-- =========== CHANGELOG =========== -->
+    <section id="changelog">
+      <h2><span class="icon">📝</span>Change Log</h2>
+      <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 16px;">
+        Newest first. Each new enhancement appends a fresh entry here.
+      </p>
+
+      <div class="changelog-entry">
+        <div class="changelog-date">2026-06-07</div>
+        <div class="changelog-title">Page Wizard now sees Base App tables (Customer / Vendor / Item / ...)</div>
+        <div class="changelog-desc">
+          New <code>appTableReader.ts</code> reads <code>SymbolReference.json</code> from every
+          <code>.alpackages/*.app</code> package and extracts all tables + fields. New
+          <code>scanAllTables()</code> merges workspace tables with symbol-package tables
+          (Base Application, System Application, Business Foundation). The Page form's
+          Source Table picker now offers <em>every</em> BC standard table with its fields
+          ready to chip-select. Also fixed <code>.vscodeignore</code> to exclude
+          <code>.alpackages/</code> and <code>Supportive Documents/</code> from the VSIX
+          (would have bundled 50+ MB otherwise).
+        </div>
+      </div>
+
+      <div class="changelog-entry">
+        <div class="changelog-date">2026-06-07</div>
+        <div class="changelog-title">Codeunit &amp; Page Wizards - Rich Form UI</div>
+        <div class="changelog-desc">
+          Codeunit and Page wizards now open as single-screen webview forms instead of sequential
+          prompts. Page form features dynamic section visibility per Page Type, workspace-table
+          autocomplete, toggle chips for fields (from scanner) and actions, smart UsageCategory defaults.
+          Legacy QuickPick flows preserved as <code>alGenius.wizardCodeunitQuickPick</code> and
+          <code>alGenius.wizardPageQuickPick</code>.
+        </div>
+      </div>
+
+      <div class="changelog-entry">
+        <div class="changelog-date">2026-06-07</div>
+        <div class="changelog-title">Table Wizard - Rich Form UI (no more step-by-step)</div>
+        <div class="changelog-desc">
+          New <code>tableFormWebview.ts</code> replaces the sequential InputBox/QuickPick flow
+          with a single webview form: Object ID, Name, Caption, DataClassification, Description,
+          dynamic field rows (Name + Type dropdown with 18 AL types + Custom, per-field Caption / DC /
+          NotBlank), multi-column PK toggle (★/☆), and Extras. Inline validation, theme-aware styling,
+          auto-focus on name field. Legacy QuickPick wizard preserved as
+          <code>alGenius.wizardTableQuickPick</code> for keyboard-first users.
+        </div>
+      </div>
+
+      <div class="changelog-entry">
+        <div class="changelog-date">2026-05-27</div>
+        <div class="changelog-title">Project &amp; Changes Review - solution-wide code review</div>
+        <div class="changelog-desc">
+          New <code>alGenius.reviewProject</code> scans the entire workspace, summarises every
+          AL object, sends top-N full sources + skeleton index to the LLM with a structured
+          project-review prompt (Executive Summary / Architecture / Critical Issues / Cross-cutting /
+          Refactors / Next Actions). New <code>alGenius.reviewChanges</code> reviews only unsaved
+          buffers + files modified in the last 24h with a Quality-Gate verdict. Both
+          accessible from welcome screen quick actions (📋 / 🔄).
+        </div>
+      </div>
+
+      <div class="changelog-entry">
+        <div class="changelog-date">2026-05-22</div>
+        <div class="changelog-title">Response Length toolbar (Fast / Balanced / Full)</div>
+        <div class="changelog-desc">New persisted preset drives per-turn token budget. Visible in toolbar and status bar.</div>
+      </div>
+      <div class="changelog-entry">
+        <div class="changelog-date">2026-05-22</div>
+        <div class="changelog-title">Dynamic non-AL token cap for list/range prompts</div>
+        <div class="changelog-desc">Prevents truncation of "give 1 to 100" style outputs without sacrificing speed on short queries.</div>
+      </div>
+      <div class="changelog-entry">
+        <div class="changelog-date">2026-05-22</div>
+        <div class="changelog-title">Smart auto-scroll during streaming</div>
+        <div class="changelog-desc">User can scroll up while LLM writes; auto-follow resumes when they come back to bottom.</div>
+      </div>
+      <div class="changelog-entry">
+        <div class="changelog-date">2026-05-22</div>
+        <div class="changelog-title">Throttled stream rendering + strict AL intent</div>
+        <div class="changelog-desc">80ms render interval, plain-text fast path, general questions skip heavy AL prompt.</div>
+      </div>
+      <div class="changelog-entry">
+        <div class="changelog-date">2026-05-22</div>
+        <div class="changelog-title">Pop Out hardened</div>
+        <div class="changelog-desc">Direct <code>openInEditor()</code> call with command fallback.</div>
+      </div>
+      <div class="changelog-entry">
+        <div class="changelog-date">2026-05-22</div>
+        <div class="changelog-title">num_ctx 2048 → 8192 + LlmOptions threading + history cap</div>
+        <div class="changelog-desc">Fixed the root cause of ~100s per-turn latency.</div>
+      </div>
+      <div class="changelog-entry">
+        <div class="changelog-date">2026-05-21</div>
+        <div class="changelog-title">Page Wizard (11 steps) + Stop button HTTP abort</div>
+        <div class="changelog-desc">Full smart wizard; real AbortController-based stop.</div>
+      </div>
+      <div class="changelog-entry">
+        <div class="changelog-date">2026-05-20</div>
+        <div class="changelog-title">Multi-LLM Phase 1 + Chat modes + Speed defaults</div>
+        <div class="changelog-desc">
+          Provider interface, Ollama/OpenAI-compat/Anthropic, modelPicker, secretsStore,
+          Agent/Ask/Plan modes, keep_alive + preload.
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Mermaid + Prism -->
+<script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-typescript.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+<script>
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: 'dark',
+    themeVariables: {
+      darkMode: true,
+      background: '#161b22',
+      primaryColor: '#1c2129',
+      primaryTextColor: '#e6edf3',
+      primaryBorderColor: '#7c3aed',
+      lineColor: '#7d8590',
+      secondaryColor: '#06b6d4',
+      tertiaryColor: '#161b22',
+      fontFamily: 'Inter, sans-serif'
+    },
+    sequence: { useMaxWidth: true },
+    flowchart: { useMaxWidth: true, htmlLabels: true }
+  });
+
+  // Sticky sidebar - highlight current section
+  const navLinks = document.querySelectorAll('.sidebar nav a');
+  const sections = document.querySelectorAll('main section[id]');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  sections.forEach(s => obs.observe(s));
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+out/
+node_modules/
+.vscode-test/
+*.vsix
+.DS_Store
+Thumbs.db
+
+# Don't commit Microsoft AL symbol packages — they're 50+ MB and version-specific
+.alpackages/
+
+# Local AL build artefacts
+.snapshots/
+.alcache/
+*.app
+
+# Test launch artefacts
+test-launch-profile/
